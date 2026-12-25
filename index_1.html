@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>School Lighting: How Much Power Do We Really Need?</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f5ee,#10151f);--card:light-dark(#fff,#1a2130);--ink:light-dark(#17202e,#eef1f7);--soft:light-dark(#566173,#a9b4c6);--line:light-dark(#e0dccd,#2c364a);--sun:#f5b301;--green:light-dark(#167a4b,#4fd394);--red:light-dark(#b23a2e,#ff8a7d)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+nav{position:sticky;top:0;z-index:2;background:#17202e;display:flex;gap:4px;overflow-x:auto;padding:10px 16px}
+nav a{color:#fff;text-decoration:none;font-size:14px;padding:6px 10px;border-radius:6px;white-space:nowrap}
+nav a:hover,nav a:focus-visible{background:#2f3b52}
+header,section,footer{max-width:900px;margin:0 auto;padding:48px 20px 0}
+.kicker{font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px;color:var(--soft);margin:0}
+h1{font-size:clamp(34px,7vw,58px);line-height:1.05;margin:8px 0 16px}
+h1 span{background:linear-gradient(transparent 62%,#f5b30066 62%)}
+h2{font-size:clamp(24px,4vw,32px);line-height:1.2;margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:16px}
+.formula{font-weight:700;border-left:6px solid var(--sun)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+label{display:block;font-size:14px;font-weight:600}
+input{width:100%;margin-top:4px;padding:10px;font:inherit;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+button{font:600 15px system-ui,sans-serif;min-height:42px;padding:8px 16px;border-radius:8px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button:hover{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.big{font-size:32px;font-weight:800;margin:16px 0 0}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}
+.bar{height:26px;border-radius:6px;background:var(--sun);margin:4px 0 12px}
+.bar.led{background:var(--green);width:50%}
+.note,.small{color:var(--soft);font-size:15px}
+.warn{border-left:6px solid var(--red)}
+.q{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.q p{margin:0;flex:1 1 260px}
+.fb{flex-basis:100%;font-weight:600}
+.yes{color:var(--green)}.no{color:var(--red)}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:17px;padding:8px 0}
+.check input{width:20px;height:20px;margin:4px 0 0}
+footer{padding-bottom:48px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav aria-label="Sections"><a href="#why">Why it matters</a><a href="#calc">Calculate</a><a href="#example">Example</a><a href="#when">Lights off?</a><a href="#actions">Actions</a><a href="#measure">Measure</a><a href="#sources">Sources</a></nav>
+
+<header>
+<p class="kicker">Unit 5 · The Greenhouse Effect · Energy Use and Environmental Action</p>
+<h1>Lighting: how much power do we <span>really need?</span></h1>
+<p>How much electricity is used for lighting, and when might its use be unnecessary?</p>
+</header>
+
+<section id="why">
+<h2>Why does school lighting matter?</h2>
+<p>Classrooms, laboratories, offices and corridors need enough light for students and staff to work safely and comfortably. But electricity is wasted when lights are left on in empty rooms or when daylight is already enough.</p>
+<p>Using less unnecessary light lowers energy costs, and can reduce pollution when electricity is generated from fossil fuels.</p>
+</section>
+
+<section id="calc">
+<h2>How do we calculate electricity use?</h2>
+<p>It depends on the number of lamps, the power of each lamp in watts (W) and the hours they are on.</p>
+<div class="card formula">Electricity used (kWh) = Number of lamps × Lamp power (W) × Hours ÷ 1,000</div>
+<div class="card">
+<div class="grid">
+<label>Number of lamps<input id="n" type="number" min="0" value="8"></label>
+<label>Power of each lamp (W)<input id="w" type="number" min="0" value="18"></label>
+<label>Hours on per day<input id="h" type="number" min="0" max="24" step="0.5" value="6"></label>
+</div>
+<p class="big" id="result" aria-live="polite"></p>
+</div>
+</section>
+
+<section id="example">
+<h2>A practical classroom example</h2>
+<p>One classroom, eight lamps, six hours a day.</p>
+<div class="card">
+<div>8 fluorescent lamps (36 W): <b>1.728 kWh a day</b></div><div class="bar"></div>
+<div>8 LED lamps (18 W): <b>0.864 kWh a day</b></div><div class="bar led"></div>
+<b class="yes">The LED lamps save 0.864 kWh a day, which is 50% less.</b>
+</div>
+<p class="note">These are illustrative estimates, not measurements from a particular school.</p>
+</section>
+
+<section id="when">
+<h2>When might lighting be unnecessary?</h2>
+<p>Try it: should the lights be on or off?</p>
+<div id="quiz"></div>
+<p id="score" aria-live="polite"></p>
+<div class="card warn"><b>Important:</b> never switch off lighting needed for safety, supervision, experiments, accessibility or other essential activities.</div>
+</section>
+
+<section id="actions">
+<h2>What can a school do?</h2>
+<p>Tick the actions your school already takes.</p>
+<div class="card" id="list"></div>
+<p id="done" aria-live="polite"></p>
+</section>
+
+<section id="measure">
+<h2>Measure your school's real use</h2>
+<p>Count the lamps in each room, read the wattage on each lamp or its packaging, and record the hours they are on. Add one row for each room, and a separate row for each lamp type.</p>
+<div class="card">
+<div class="grid">
+<label>Room<input id="room" placeholder="Classroom 1"></label>
+<label>Lamps<input id="rn" type="number" min="0"></label>
+<label>Watts each<input id="rw" type="number" min="0"></label>
+<label>Hours a day<input id="rh" type="number" min="0" max="24" step="0.5"></label>
+</div>
+<p><button id="add">Add room</button> <button id="clear">Clear</button></p>
+<p class="no" id="err" aria-live="polite"></p>
+<div class="scroll"><table><thead><tr><th>Room</th><th>Lamps</th><th>W</th><th>Hours</th><th>kWh a day</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="big" id="total" aria-live="polite">Total: 0.000 kWh a day</p>
+</div>
+<p class="note">An electricity meter or energy-monitoring system can help confirm the total, but it may include equipment other than lighting. The table clears when you reload the page.</p>
+</section>
+
+<section>
+<h2>Conclusion</h2>
+<div class="card formula">Use light when it helps learning. Switch it off when it does not.</div>
+<p>The best first step is to measure actual use, then reduce lighting in empty or bright enough spaces without affecting safety. Efficient lamps and simple habits can cut costs and help limit environmental impact.</p>
+</section>
+
+<footer id="sources">
+<h2>Sources and limits</h2>
+<p class="small">Al-Moasser English, 2nd Secondary, Term 1 (2027), Unit 5: The Greenhouse Effect.</p>
+<ul class="small">
+<li>PDF page 105 (printed page 497), “Young Egyptians Taking Action for Our Planet”: a low-cost solar water heater developed by Egyptian students, which the text says could reduce a family's electricity bill by up to 40%.</li>
+<li>PDF page 91: introduces Lessons 5.4 and 5.5, “Individual &amp; Collective Actions”, with a solar water-heating system.</li>
+</ul>
+<p class="small">The book supports the wider theme of saving energy, but gives no measured figure for school lighting. The calculations here are illustrative examples.</p>
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const kwh = (n, w, h) => n * w * h / 1000;
+const valid = (n, w, h) => n >= 0 && w >= 0 && h >= 0 && h <= 24;
+
+function calc() {
+  const [n, w, h] = ['n', 'w', 'h'].map(i => $(i).value === '' ? NaN : Number($(i).value));
+  $('result').textContent = valid(n, w, h) ? kwh(n, w, h).toFixed(3) + ' kWh a day' : 'Enter positive numbers (up to 24 hours).';
+}
+['n', 'w', 'h'].forEach(i => $(i).addEventListener('input', calc));
+calc();
+
+const quiz = [
+  ['Everyone has left the classroom for lunch.', false, 'The room is empty, so switch off.'],
+  ['Students are doing a lab experiment.', true, 'Experiments need proper light.'],
+  ['It is a sunny day and daylight is enough to read by.', false, 'Daylight is already enough.'],
+  ['A dark staircase is being used by students.', true, 'Safe movement comes first.']
+];
+const answers = {};
+quiz.forEach(([text, on, why], i) => {
+  const d = document.createElement('div');
+  d.className = 'card q';
+  d.innerHTML = `<p>${text}</p><button>Lights on</button><button>Lights off</button><span class="fb" aria-live="polite"></span>`;
+  d.querySelectorAll('button').forEach((b, j) => b.addEventListener('click', () => {
+    const right = (j === 0) === on;
+    answers[i] = right;
+    const fb = d.querySelector('.fb');
+    fb.textContent = (right ? 'Correct. ' : 'Not quite. ') + why;
+    fb.className = 'fb ' + (right ? 'yes' : 'no');
+    $('score').textContent = `Score: ${Object.values(answers).filter(Boolean).length} / ${quiz.length}`;
+  }));
+  $('quiz').append(d);
+});
+
+const actions = ['Use natural daylight when it is enough (open blinds or curtains).', 'Turn off lights when the last person leaves.', 'Replace inefficient lamps with suitable LED lamps.', 'Put reminder signs near switches.', 'Ask a class or staff member to check empty rooms.', 'Track electricity use every month.'];
+actions.forEach(a => {
+  const l = document.createElement('label');
+  l.className = 'check';
+  l.innerHTML = `<input type="checkbox"><span>${a}</span>`;
+  $('list').append(l);
+});
+const count = () => $('done').textContent = `${$('list').querySelectorAll(':checked').length} of ${actions.length} actions in place`;
+$('list').addEventListener('change', count);
+count();
+
+let total = 0;
+$('add').addEventListener('click', () => {
+  const [n, w, h] = ['rn', 'rw', 'rh'].map(i => $(i).value === '' ? NaN : Number($(i).value));
+  if (!valid(n, w, h)) { $('err').textContent = 'Fill in lamps, watts and hours (up to 24).'; return; }
+  $('err').textContent = '';
+  const use = kwh(n, w, h);
+  total += use;
+  const tr = $('rows').insertRow();
+  [$('room').value || 'Room ' + $('rows').rows.length, n, w, h, use.toFixed(3)].forEach(v => tr.insertCell().textContent = v);
+  $('total').textContent = `Total: ${total.toFixed(3)} kWh a day`;
+  ['room', 'rn', 'rw', 'rh'].forEach(i => $(i).value = '');
+});
+$('clear').addEventListener('click', () => {
+  total = 0;
+  $('rows').textContent = '';
+  $('err').textContent = '';
+  $('total').textContent = 'Total: 0.000 kWh a day';
+});
+</script>
+</body>
+</html>
